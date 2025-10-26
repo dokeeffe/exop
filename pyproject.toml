@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exop"
+version = "0.1.0"
+description = "Timeseries photometry analysis for FITS files"
+authors = [{name = "Derek OKeeffe"}]
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "astropy>=5.0",
+    "photutils>=1.8.0",
+    "numpy>=1.20.0",
+    "matplotlib>=3.5.0",
+    "pandas>=1.5.0",
+    "scipy>=1.8.0",
+    "click>=8.0.0",
+    "tqdm>=4.64.0",
+    "joblib>=1.2.0",
+    "scikit-image>=0.19.0",
+]
+
+[project.scripts]
+exop = "exop.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "black", "flake8", "mypy"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["exop*"]
